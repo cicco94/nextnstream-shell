@@ -1,0 +1,37 @@
+{
+  "name": "nextnstream-shell",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NextNStream shell (Native Federation host): layout, home, privacy; loads the micro-frontends listed in the registry",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "test": "ng test --watch=false",
+    "deploy": "ng build && firebase deploy --only hosting"
+  },
+  "dependencies": {
+    "@angular/common": "~22.3.0",
+    "@angular/compiler": "~22.3.0",
+    "@angular/core": "~22.3.0",
+    "@angular/forms": "~22.3.0",
+    "@angular/platform-browser": "~22.3.0",
+    "@angular/router": "~22.3.0",
+    "es-module-shims": "^2.8.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.8.0"
+  },
+  "devDependencies": {
+    "@angular-architects/native-federation": "~22.3.0",
+    "@angular/build": "~22.3.0",
+    "@angular/cli": "~22.3.0",
+    "@angular/compiler-cli": "~22.3.0",
+    "@softarc/native-federation-orchestrator": "^4.10.0",
+    "jsdom": "^27.1.0",
+    "typescript": "~6.0.0",
+    "vitest": "^4.0.8"
+  },
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  }
+}
