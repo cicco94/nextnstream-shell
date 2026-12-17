@@ -9,7 +9,7 @@
 #   .\deploy-all.ps1                                  everything
 #   .\deploy-all.ps1 -SkipTests                       everything, without the unit tests
 #   .\deploy-all.ps1 -Only contacts, shell            only some projects (still in the safe order)
-# Names for -Only: score-manager, observability, contacts, registry, shell
+# Names for -Only: score-manager, observability, cv, contacts, registry, shell
 param(
     [switch]$SkipTests,
     [string[]]$Only
@@ -21,6 +21,7 @@ $Root = Split-Path $PSScriptRoot -Parent   # the folder that contains all the Ne
 $Projects = @(
     @{ Name = 'score-manager'; Folder = 'nextnstream-mfe-score-manager' },
     @{ Name = 'observability'; Folder = 'nextnstream-mfe-observability' },
+    @{ Name = 'cv';            Folder = 'nextnstream-mfe-cv' },
     @{ Name = 'contacts';      Folder = 'nextnstream-mfe-contacts' },
     @{ Name = 'registry';      Folder = 'nextnstream-registry' },
     @{ Name = 'shell';         Folder = 'nextnstream-shell' }
