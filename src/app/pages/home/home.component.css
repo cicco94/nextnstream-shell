@@ -106,3 +106,7 @@ h1 .stream { color: #0891b2; }
   .pillar { padding: 16px 18px; }
   .pillar h2 { font-size: 20px; }
 }
+
+/* space between the product previews */
+nns-product-showcase { display: block; }
+nns-product-showcase + nns-product-showcase { margin-top: 20px; }

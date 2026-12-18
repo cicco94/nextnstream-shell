@@ -24,6 +24,9 @@ h4 {
 }
 .body p { margin: 0 0 10px; line-height: 1.5; }
 .features { margin: 0; padding-left: 18px; line-height: 1.7; }
+.benefits-title { margin-top: 16px; }
+.benefits { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.benefits li { padding: 8px 12px; border-radius: 10px; background: var(--nns-bg); line-height: 1.5; }
 
 .flow { list-style: none; margin: 0; padding: 0; counter-reset: step; }
 .flow li {
