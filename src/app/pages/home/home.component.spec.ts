@@ -43,12 +43,28 @@ describe('HomeComponent', () => {
 
   it('shows the Score Manager preview with its technology stack and a link to it', async () => {
     const el = await render();
-    const showcase = el.querySelector('nns-product-showcase')!;
+    const showcase = el.querySelectorAll('nns-product-showcase')[0];
 
     expect(showcase.querySelector('h3')?.textContent).toBe('Score Manager');
     expect(showcase.querySelectorAll('.group').length).toBe(3);
     expect(showcase.textContent).toContain('Spring Boot 4.2');
     expect(showcase.textContent).toContain('Cloud database');
     expect(showcase.querySelector('a.primary')?.getAttribute('href')).toBe('/score-manager');
+  });
+
+  it('introduces the live CV: what it is, who it helps, and links to the page and its code', async () => {
+    const el = await render();
+    const showcase = el.querySelectorAll('nns-product-showcase')[1];
+
+    expect(showcase.querySelector('h3')?.textContent).toBe('Live CV');
+    expect(showcase.textContent).toContain('micro-frontend');
+    expect([...showcase.querySelectorAll('.benefits strong')].map((s) => s.textContent)).toEqual([
+      'For me',
+      'For any user',
+      'For recruiters',
+      'For developers',
+    ]);
+    expect(showcase.querySelector('a.primary')?.getAttribute('href')).toBe('/cv');
+    expect(showcase.querySelector('a[href*="github.com"]')?.getAttribute('href')).toContain('nextnstream-mfe-cv');
   });
 });
