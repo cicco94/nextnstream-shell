@@ -1,5 +1,5 @@
 <section class="hero">
-  <p class="eyebrow">Two halves, one platform</p>
+  <p nnsEyebrow class="eyebrow">Two halves, one platform</p>
   <h1><span class="next">Next</span><span class="n">N</span><span class="stream">Stream</span></h1>
   <p class="lead">
     A product platform built from two halves: an experience <strong>generated with Generative AI</strong>,
@@ -9,8 +9,8 @@
   <nns-flow-diagram />
 </section>
 
-<section class="pillars">
-  <article class="pillar next">
+<nns-grid class="pillars" min="300px">
+  <article nnsCard class="pillar next">
     <span class="badge">✨ Made with Generative AI</span>
     <h2>Next <small>the experience</small></h2>
     <p>
@@ -25,7 +25,7 @@
     </ul>
   </article>
 
-  <article class="pillar stream">
+  <article nnsCard class="pillar stream">
     <span class="badge">☁️ Cloud · Big Data · Hand-crafted</span>
     <h2>Stream <small>the data</small></h2>
     <p>
@@ -39,7 +39,7 @@
       <li>Integration tests on a real database with Testcontainers</li>
     </ul>
   </article>
-</section>
+</nns-grid>
 
 <h2 class="section-title">Products</h2>
 @for (product of products; track product.link) {

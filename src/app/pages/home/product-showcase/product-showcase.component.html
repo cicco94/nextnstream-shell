@@ -1,5 +1,5 @@
 @let p = product();
-<article class="showcase">
+<article nnsCard class="showcase">
   <header>
     <span class="icon">{{ p.icon }}</span>
     <div>
@@ -17,7 +17,7 @@
         }
       </ul>
       @if (p.benefits?.length) {
-        <h4 class="benefits-title">Why it's useful</h4>
+        <h4 nnsEyebrow class="benefits-title">Why it's useful</h4>
         <ul class="benefits">
           @for (b of p.benefits; track b.who) {
             <li><strong>{{ b.who }}</strong> · {{ b.why }}</li>
@@ -27,7 +27,7 @@
     </div>
 
     <div>
-      <h4>{{ p.flowTitle ?? 'How the data flows' }}</h4>
+      <h4 nnsEyebrow>{{ p.flowTitle ?? 'How the data flows' }}</h4>
       <ol class="flow">
         @for (step of p.flow; track step) {
           <li>{{ step }}</li>
@@ -39,7 +39,7 @@
   <div class="stack">
     @for (group of p.stack; track group.kind) {
       <div class="group" [class]="group.kind">
-        <h4>{{ group.title }}</h4>
+        <h4 nnsEyebrow>{{ group.title }}</h4>
         <div class="chips">
           @for (item of group.items; track item) {
             <span class="chip">{{ item }}</span>
@@ -50,12 +50,12 @@
   </div>
 
   <footer>
-    <a class="primary" [routerLink]="p.link">Open {{ p.name }} →</a>
+    <a nnsButton class="primary" [routerLink]="p.link">Open {{ p.name }} →</a>
     @if (p.apiDocs) {
-      <a class="secondary" [href]="p.apiDocs" target="_blank" rel="noopener">API docs (Swagger)</a>
+      <a nnsButton="secondary" class="secondary" [href]="p.apiDocs" target="_blank" rel="noopener">API docs (Swagger)</a>
     }
     @if (p.sourceCode) {
-      <a class="secondary" [href]="p.sourceCode" target="_blank" rel="noopener">Source code (GitHub)</a>
+      <a nnsButton="secondary" class="secondary" [href]="p.sourceCode" target="_blank" rel="noopener">Source code (GitHub)</a>
     }
   </footer>
 </article>
