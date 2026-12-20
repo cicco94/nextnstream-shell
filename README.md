@@ -54,6 +54,8 @@ fire-and-forget: it never delays the page.
 
 - Node.js 24 LTS (or ^22.22.3). On Windows, if PowerShell blocks npm:
   `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`
+- Access to GitHub Packages for the shared design library `@cicco94/nextnstream-ui`, once per computer:
+  see [Installing from GitHub Packages](https://github.com/cicco94/nextnstream-ui#installing-from-github-packages)
 - Firebase CLI, only to deploy: `npm install -g firebase-tools` then `firebase login`
 
 ## First time
@@ -61,6 +63,17 @@ fire-and-forget: it never delays the page.
 ```bash
 npm install
 ```
+
+## Shared design
+
+Colours, fonts, cards, labels, buttons and grids come from the shared library
+[`@cicco94/nextnstream-ui`](https://github.com/cicco94/nextnstream-ui) (a normal npm dependency, with its own version):
+
+- `angular.json` loads `node_modules/@cicco94/nextnstream-ui/styles/base.css` (design tokens + base page styles)
+- components use `<nns-card>`, `[nnsEyebrow]`, `[nnsButton]`, `<nns-grid>`, and `var(--nns-...)` in their CSS
+- Native Federation shares the library: inside the shell it is downloaded once for all the micro-frontends
+
+To move to a new version: `npm install @cicco94/nextnstream-ui@latest`, then test, PR and deploy as usual.
 
 ## Daily work
 
@@ -83,7 +96,48 @@ its entry, for example:
 { "name": "contacts", "remoteEntry": "https://nextnstream-mfe-contacts.web.app/remoteEntry.json", ... }
 ```
 
-Ports: score-manager 4201, contacts 4202, observability 4203.
+Ports: score-manager 4201, contacts 4202, observability 4203, cv 4204.
+
+### Run the whole platform locally
+
+All the repositories side by side in the same folder (e.g. `C:\Users\cicco\Projects`), each with its
+`npm install` done. From that folder, in PowerShell, this opens one window per project (the micro-frontends
+first, the shell last) and starts its dev server:
+
+```powershell
+cd C:\Users\cicco\Projects
+foreach ($r in 'nextnstream-mfe-score-manager','nextnstream-mfe-contacts','nextnstream-mfe-observability','nextnstream-mfe-cv','nextnstream-shell') {
+  Start-Process powershell -ArgumentList '-NoExit', '-Command', "cd '$PWD\$r'; npm start"
+}
+```
+
+Open http://localhost:4200 once every window shows `Local: http://localhost:…`. If a page is missing from the
+menu, its micro-frontend wasn't ready yet when the shell started: reload. To stop, Ctrl+C or close the windows.
+
+| Project | URL |
+|---|---|
+| shell | http://localhost:4200 |
+| score-manager | http://localhost:4201 |
+| contacts | http://localhost:4202 |
+| observability | http://localhost:4203 |
+| cv | http://localhost:4204 |
+
+### Try a version of the design library that isn't published yet
+
+To test changes to [`nextnstream-ui`](https://github.com/cicco94/nextnstream-ui) in every project before
+publishing them, pack the library there (`npm install`, `npm run build`, `npm pack .\dist\ui`: it creates
+`cicco94-nextnstream-ui-<version>.tgz`), then install that file in every project (change the version in the
+file name if needed):
+
+```powershell
+cd C:\Users\cicco\Projects
+foreach ($r in 'nextnstream-shell','nextnstream-mfe-score-manager','nextnstream-mfe-contacts','nextnstream-mfe-observability','nextnstream-mfe-cv') {
+  Push-Location $r; npm install --no-save ..\nextnstream-ui\cicco94-nextnstream-ui-1.0.0.tgz; Pop-Location
+}
+```
+
+`--no-save` leaves `package.json` and `package-lock.json` untouched, so nothing of this ends up in a commit;
+the next `npm install` / `npm ci` goes back to the published version. Then start everything as above.
 
 ## Deploy (Firebase Hosting)
 

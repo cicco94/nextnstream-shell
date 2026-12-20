@@ -6,6 +6,9 @@ import { withNativeFederation, shareAll } from '@angular-architects/native-feder
 export default withNativeFederation({
   name: 'shell',
 
+  // Every dependency is shared, the design library @cicco94/nextnstream-ui included: inside the shell,
+  // compatible versions are downloaded once; with strictVersion, one that doesn't fit the shared version
+  // (e.g. a micro-frontend still on an older major) gets its own copy instead of a wrong one.
   shared: {
     ...shareAll(
       { singleton: true, strictVersion: true, requiredVersion: 'auto' },
