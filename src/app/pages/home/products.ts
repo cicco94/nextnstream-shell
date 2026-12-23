@@ -39,6 +39,7 @@ export const SCORE_MANAGER: Product = {
     'Instant score submission: every result is stored, never overwritten',
     'Built-in rate limiting: 1 request per second per caller',
     'Public REST API documented with OpenAPI / Swagger',
+    'AI chat: ask the leaderboards in plain language (score-agent, Spring AI + Claude)',
   ],
   flow: ['Angular micro-frontend', 'Spring Boot on Google Cloud Run (logs & metrics)', 'Cloud database'],
   stack: [

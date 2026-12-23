@@ -4,10 +4,11 @@ import { NnsCardComponent, NnsEyebrowComponent, NnsGridComponent } from '@cicco9
 import { PRODUCTS } from './products';
 import { ProductShowcaseComponent } from './product-showcase/product-showcase.component';
 import { FlowDiagramComponent } from './flow-diagram/flow-diagram.component';
+import { AgentDiagramComponent } from './agent-diagram/agent-diagram.component';
 
 @Component({
   selector: 'nns-home',
-  imports: [RouterLink, ProductShowcaseComponent, FlowDiagramComponent, NnsGridComponent, NnsCardComponent, NnsEyebrowComponent],
+  imports: [RouterLink, ProductShowcaseComponent, FlowDiagramComponent, AgentDiagramComponent, NnsGridComponent, NnsCardComponent, NnsEyebrowComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })

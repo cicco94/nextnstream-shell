@@ -24,7 +24,7 @@ describe('HomeComponent', () => {
 
   it('invites to Contacts for the GitHub code and LinkedIn, at the top and at the bottom', async () => {
     const el = await render();
-    const links = [...el.querySelectorAll('a.hero-cta, a.cta-button')].map((a) => a.getAttribute('href'));
+    const links = [...el.querySelectorAll('a.hero-cta:not(.agent-cta), a.cta-button')].map((a) => a.getAttribute('href'));
 
     expect(links).toEqual(['/contacts', '/contacts']);
     expect(el.querySelector('.contact-cta')?.textContent).toContain('GitHub');
@@ -39,6 +39,17 @@ describe('HomeComponent', () => {
     expect(diagram.textContent).toContain('Cloud · Backend');
     expect(diagram.textContent).toContain('Logs & metrics');
     expect(diagram.textContent).toContain('Database');
+  });
+
+  it('explains the AI agent architecture, as in the score-agent README', async () => {
+    const el = await render();
+    const agent = el.querySelector('section.agent')!;
+    const diagram = agent.querySelector('nns-agent-diagram svg')!;
+
+    for (const part of ['score-agent', 'score-manager', 'GET /scores', 'Ollama', 'Claude Haiku 5.5', 'MongoDB Atlas', 'Grafana Cloud']) {
+      expect(diagram.textContent).toContain(part);
+    }
+    expect(agent.querySelector('a.agent-cta')?.getAttribute('href')).toBe('/score-manager');
   });
 
   it('shows the Score Manager preview with its technology stack and a link to it', async () => {
