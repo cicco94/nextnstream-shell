@@ -44,6 +44,44 @@
 <h2 class="section-title">Products</h2>
 @for (product of products; track product.link) {
   <nns-product-showcase [product]="product" />
+  @if (product.link === '/score-manager') {
+    <!-- the AI agent belongs to Score Manager: explained right after it -->
+    <section class="agent">
+      <p nnsEyebrow class="eyebrow">New · AI agent</p>
+      <h2 class="section-title">🤖 Ask the leaderboards in plain language</h2>
+      <p class="agent-lead">
+        Score Manager now has a chat: ask <em>“Who is first in game 1?”</em> or <em>“How far is cicco94 from the
+        top 10?”</em> and an AI agent answers with the live data. All the AI lives in a separate Java service,
+        <strong>score-agent</strong>: score-manager stays a plain REST API that knows nothing about AI, and the agent
+        is just one more client of it, like the frontend.
+      </p>
+      <nns-agent-diagram />
+      <nns-grid class="agent-points" min="240px">
+        <div class="point">
+          <strong>🧰 Tools, not guesses</strong>
+          The model never touches the database: it asks to call a read-only <code>&#64;Tool</code>, which reads
+          <code>GET /scores</code> from score-manager and adds the ranks. No data, no answer: it never invents.
+        </div>
+        <div class="point">
+          <strong>🔀 One agent, two models</strong>
+          On my PC it runs <strong>Qwen3 4B</strong> on <strong>Ollama</strong> (Docker, RTX 3060 GPU), pulled
+          from Hugging Face. On Google Cloud Run a Spring profile switches to <strong>Claude Haiku 5.5</strong> via
+          the Anthropic API.
+        </div>
+        <div class="point">
+          <strong>🧠 It remembers</strong>
+          Every conversation has an id and is stored in <strong>MongoDB Atlas</strong>, so follow-up questions
+          like <em>“and second?”</em> just work. The same database will hold the vectors for RAG.
+        </div>
+        <div class="point">
+          <strong>📈 Measured, and capped</strong>
+          Tokens, latency and tool calls go to <strong>Grafana Cloud</strong> over OTLP. One message every
+          5 seconds per caller keeps the model bill under control.
+        </div>
+      </nns-grid>
+      <a class="hero-cta agent-cta" routerLink="/score-manager">💬 Try the chat in Score Manager →</a>
+    </section>
+  }
 }
 <div class="coming-soon">➕ More products are on the way: each one is a new micro-frontend, with its own repository and deploy, plugged into this shell.</div>
 
