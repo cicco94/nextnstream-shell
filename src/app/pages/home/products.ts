@@ -40,6 +40,7 @@ export const SCORE_MANAGER: Product = {
     'Built-in rate limiting: 1 request per second per caller',
     'Public REST API documented with OpenAPI / Swagger',
     'AI chat: ask the leaderboards in plain language (score-agent, Spring AI + Claude)',
+    'Daily email with the top 10 of each game, sent by an n8n workflow',
   ],
   flow: ['Angular micro-frontend', 'Spring Boot on Google Cloud Run (logs & metrics)', 'Cloud database'],
   stack: [

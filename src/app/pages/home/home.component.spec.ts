@@ -52,6 +52,15 @@ describe('HomeComponent', () => {
     expect(agent.querySelector('a.agent-cta')?.getAttribute('href')).toBe('/score-manager');
   });
 
+  it('explains the n8n workflow that emails the daily top 10', async () => {
+    const el = await render();
+    const automation = el.querySelector('section.automation')!;
+
+    expect(automation.textContent).toContain('n8n');
+    expect(automation.textContent).toContain('09:00');
+    expect(automation.querySelector('a.agent-cta')?.getAttribute('href')).toBe('/score-manager');
+  });
+
   it('shows the Score Manager preview with its technology stack and a link to it', async () => {
     const el = await render();
     const showcase = el.querySelectorAll('nns-product-showcase')[0];
