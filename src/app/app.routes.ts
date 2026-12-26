@@ -3,7 +3,9 @@ import { NativeFederationResult } from '@angular-architects/native-federation';
 import { HomeComponent } from './pages/home/home.component';
 import { RemoteUnavailableComponent } from './pages/remote-unavailable/remote-unavailable.component';
 import { PrivacyComponent } from './pages/privacy/privacy.component';
+import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { MicroFrontend } from './registry';
+import { seoPage } from './seo-pages';
 
 /**
  * Lazy-loads the routes exposed by a micro-frontend. Like a classic lazy route
@@ -31,11 +33,20 @@ function remoteRoutes(nf: NativeFederationResult, mfe: MicroFrontend): () => Pro
 export function microFrontendRoute(nf: NativeFederationResult, mfe: MicroFrontend): Route {
   return {
     path: mfe.path,
-    title: mfe.title,
-    // `data.description` = meta description of the page for Google and link previews (see seo.service.ts)
-    data: mfe.description ? { description: mfe.description } : {},
+    // The registry title is only the fallback for a micro-frontend that is not in seo-pages.json yet
+    title: seoPage(`/${mfe.path}`)?.title ?? mfe.title,
     loadChildren: remoteRoutes(nf, mfe),
   };
+}
+
+/**
+ * Any other URL. Without micro-frontends the registry could not be read, so the URL may well exist: say that it
+ * is not available now, and leave the SEO tags alone (a noindex would remove a real page from Google).
+ */
+function unknownUrlRoute(microFrontends: MicroFrontend[]): Route {
+  return microFrontends.length === 0
+    ? { path: '**', component: RemoteUnavailableComponent, data: { remote: 'This page', keepSeoTags: true } }
+    : { path: '**', component: NotFoundComponent, title: 'Page not found · NextNStream', data: { noindex: true } };
 }
 
 /**
@@ -44,13 +55,8 @@ export function microFrontendRoute(nf: NativeFederationResult, mfe: MicroFronten
  * To add a micro-frontend you don't touch this file: add it to the registry (nextnstream-registry).
  */
 export const routes = (nf: NativeFederationResult, microFrontends: MicroFrontend[] = []): Routes => [
-  { path: '', component: HomeComponent, title: 'NextNStream · Angular micro-frontends, Spring Boot & Google Cloud' },
+  { path: '', component: HomeComponent, title: seoPage('/')?.title },
   ...microFrontends.map((mfe) => microFrontendRoute(nf, mfe)),
-  {
-    path: 'privacy',
-    component: PrivacyComponent,
-    title: 'Privacy · NextNStream',
-    data: { description: 'Privacy policy of NextNStream: advertising cookies (Google AdSense), data you send, hosting and payments.' },
-  },
-  { path: '**', redirectTo: '' },
+  { path: 'privacy', component: PrivacyComponent, title: seoPage('/privacy')?.title },
+  unknownUrlRoute(microFrontends),
 ];

@@ -87,7 +87,7 @@ if (-not $SkipTests) {
 Invoke-Step 'Production build' { npm run build }
 
 # --- Check the build before publishing it ---
-foreach ($file in 'index.html', 'remoteEntry.json', 'robots.txt', 'sitemap.xml', 'og-image.jpg', 'ads.txt', 'favicon.svg') {
+foreach ($file in 'index.html', 'app.html', 'remoteEntry.json', 'robots.txt', 'sitemap.xml', 'og-image.jpg', 'ads.txt', 'favicon.svg') {
     if (-not (Test-Path (Join-Path $Dist $file))) { throw "$file missing from $Dist" }
 }
 Write-Host 'Build check OK' -ForegroundColor Green
@@ -116,6 +116,12 @@ foreach ($path in $pages) {
     if ($page.Code -ne '200' -or $page.Body -notmatch '<nns-root') { throw "$Public$path does not serve the app (HTTP $($page.Code))" }
 }
 Write-Host "Pages OK: $($pages -join ' ')" -ForegroundColor Green
+# Each page must declare its own address, or Google treats it as a copy of another page
+foreach ($page in (Get-Content -Raw 'src\app\seo-pages.json' | ConvertFrom-Json)) {
+    $canonical = "<link rel=`"canonical`" href=`"$Public$($page.path)`">"
+    if (-not (Get-Live "$Public$($page.path)").Body.Contains($canonical)) { throw "$Public$($page.path) has the wrong canonical URL" }
+}
+Write-Host 'Canonical URLs OK' -ForegroundColor Green
 foreach ($file in 'robots.txt', 'sitemap.xml', 'og-image.jpg', 'ads.txt') {
     $code = (Get-Live "$Public/$file").Code
     if ($code -ne '200') { throw "$Public/$file answers HTTP $code" }

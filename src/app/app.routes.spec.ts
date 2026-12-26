@@ -1,7 +1,8 @@
 import { Routes } from '@angular/router';
 import { NativeFederationResult } from '@angular-architects/native-federation';
-import { routes } from './app.routes';
+import { microFrontendRoute, routes } from './app.routes';
 import { MicroFrontend } from './registry';
+import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { RemoteUnavailableComponent } from './pages/remote-unavailable/remote-unavailable.component';
 
 /** A fake Native Federation runtime: no remote needs to be online. */
@@ -15,7 +16,6 @@ const contacts: MicroFrontend = {
   label: 'Contacts',
   icon: '✉️',
   title: 'Contacts · NextNStream',
-  description: 'Contact the author.',
   remoteEntry: 'https://nextnstream-mfe-contacts.web.app/remoteEntry.json',
   exposedModule: './routes',
   exportName: 'CONTACTS_ROUTES',
@@ -31,11 +31,25 @@ describe('shell routes', () => {
     expect(routes(fakeFederation(vi.fn())).map((r) => r.path)).toEqual(['', 'privacy', '**']);
   });
 
-  it('adds one route per micro-frontend of the registry, with title and description', () => {
+  it('adds one route per micro-frontend of the registry, with its title', () => {
     const route = routes(fakeFederation(vi.fn()), [contacts]).find((r) => r.path === 'contacts')!;
 
     expect(route.title).toBe('Contacts · NextNStream');
-    expect(route.data).toEqual({ description: 'Contact the author.' });
+  });
+
+  it('uses the registry title for a micro-frontend that is not in seo-pages.json', () => {
+    const added = { ...contacts, path: 'brand-new', title: 'Brand new' };
+
+    expect(microFrontendRoute(fakeFederation(vi.fn()), added).title).toBe('Brand new');
+  });
+
+  it('shows "not found" for unknown URLs, but "not available" if the registry could not be read', () => {
+    const catchAll = (mfes: MicroFrontend[]) => routes(fakeFederation(vi.fn()), mfes).find((r) => r.path === '**')!;
+
+    expect(catchAll([contacts]).component).toBe(NotFoundComponent);
+    expect(catchAll([contacts]).data).toEqual({ noindex: true });
+    expect(catchAll([]).component).toBe(RemoteUnavailableComponent);
+    expect(catchAll([]).data).toEqual({ remote: 'This page', keepSeoTags: true });
   });
 
   it('loads the routes exposed by the micro-frontend', async () => {

@@ -155,16 +155,18 @@ From PowerShell:
 
 1. checks that Node, npm, the Firebase CLI and curl are installed, and creates the site if it doesn't exist;
 2. `npm ci` if `node_modules` is missing, `npm test`, `npm run build`;
-3. checks the build: `index.html`, `remoteEntry.json`, `robots.txt`, `sitemap.xml`, `og-image.jpg`, `ads.txt`, `favicon.svg`;
+3. checks the build: `index.html`, `app.html`, `remoteEntry.json`, `robots.txt`, `sitemap.xml`, `og-image.jpg`, `ads.txt`, `favicon.svg`;
 4. checks that the **live registry** answers: if it doesn't, it stops, because the shell would start
    without micro-frontends (deploy `nextnstream-registry` first);
 5. `firebase deploy --only hosting`;
 6. checks the live site: it serves the build just made; `/`, `/privacy` and the path of every micro-frontend
-   of the registry answer with the app; `robots.txt`, `sitemap.xml`, `og-image.jpg` and `ads.txt` answer 200.
+   of the registry answer with the app; `robots.txt`, `sitemap.xml`, `og-image.jpg` and `ads.txt` answer 200;
+   every page of `seo-pages.json` has its own canonical URL.
 
-Without PowerShell: `npm run deploy` (= `ng build` + `firebase deploy --only hosting`, without the checks).
+Without PowerShell: `npm run deploy` (= `npm run build` + `firebase deploy --only hosting`, without the checks).
 
-`firebase.json`: every path that isn't a file is answered with `index.html` (Angular routing),
+`firebase.json`: `/contacts` is answered with `contacts.html` (`cleanUrls`), every path that isn't a file with
+`app.html` (Angular routing),
 `index.html` and the JSON files are never cached, the hashed bundles are cached forever.
 
 ### Deploy everything at once: `deploy-all.ps1`
@@ -212,8 +214,8 @@ The backend's CORS configuration doesn't change: the pages still call it from `h
    pick a free port.
 2. Deploy it to its own Firebase Hosting site.
 3. Add its entry to `public/registry.json` in `nextnstream-registry`, pull request, deploy.
-4. Add `<url>` for the new page to `public/sitemap.xml` here (SEO) and deploy the shell when convenient:
-   the page itself already works without it.
+4. Add the new page to `src/app/seo-pages.json` here (SEO: title, description, summary, sitemap) and deploy
+   the shell when convenient: the page itself already works without it.
 
 Rules every micro-frontend must follow:
 
@@ -231,13 +233,14 @@ The site is built to be found on Google at **https://nextnstream.web.app**:
 
 | What | Where | Why |
 |---|---|---|
-| Title, meta description, canonical URL | `src/index.html` | What Google shows in the results; the canonical tells it which address is the real one |
+| Title, meta description, canonical URL | home: `src/index.html`; every page: `src/app/seo-pages.json` | What Google shows in the results; the canonical tells it which address is the real one |
 | Open Graph / Twitter tags + preview image (1200×630) | `index.html`, `public/og-image.jpg` | Preview with image and text when the link is shared on LinkedIn, WhatsApp, Slack, X... |
 | Structured data (JSON-LD) | `index.html` | Describes the website, the author (with LinkedIn and GitHub) and Score Manager |
 | Static summary inside `<nns-root>` | `index.html` | Readable without JavaScript (search engines, previews); Angular replaces it when it starts |
-| A title and a description per page | shell pages: `title` and `data.description` in `app.routes.ts`; micro-frontends: `title` and `description` in the registry; applied by `seo.service.ts` | Each page has its own snippet; canonical and `og:url` follow the current page |
-| `robots.txt` and `sitemap.xml` | `public/` | Tell search engines what to index; **add a `<url>` to the sitemap for every new page** |
-| `X-Robots-Tag: noindex` on the micro-frontend sites | `firebase.json` of each `nextnstream-mfe-*` | Only the pages inside the shell are indexed, not the technical copies |
+| One HTML file per page | `scripts/seo-pages.mjs`, run by `npm run build`, from `src/app/seo-pages.json` | Google reads the right title, description, canonical and summary without running JavaScript; `seo.service.ts` updates them when navigating |
+| `noindex` on URLs that don't exist | `not-found` route in `app.routes.ts` | Firebase answers 200 to every URL: this keeps the wrong ones out of Google |
+| `robots.txt` and `sitemap.xml` | `public/robots.txt`; the sitemap is generated from `seo-pages.json` | Tell search engines what to index; **add every new page to `seo-pages.json`** and update its `lastmod` when it changes |
+| `X-Robots-Tag: noindex` on the micro-frontend sites | `firebase.json` of each `nextnstream-mfe-*` and of the registry | **Don't remove it**: only the pages inside the shell are indexed, not the technical copies |
 | Favicon | `public/favicon.svg` | Icon in the browser tab and in Google's results |
 
 
@@ -446,7 +449,8 @@ nextnstream-shell/
 ├── deploy.ps1                   test + build + deploy + live checks (PowerShell)
 ├── deploy-all.ps1               deploys every NextNStream repository, in the safe order
 ├── firebase.json / .firebaserc  Firebase Hosting site nextnstream (static, SPA rewrite, cache headers)
-├── public/                      copied as they are: favicon, og-image.jpg, robots.txt, sitemap.xml, ads.txt,
+├── scripts/seo-pages.mjs        after the build: one HTML file per page, app.html, sitemap.xml
+├── public/                      copied as they are: favicon, og-image.jpg, robots.txt, ads.txt,
 │                                registry.local.json (used on localhost only)
 └── src/
     ├── main.ts                  registry → initFederation → bootstrap
@@ -460,8 +464,9 @@ nextnstream-shell/
         ├── app.config.ts        providers shared with the micro-frontends (HttpClient, router), warm-up, SEO
         ├── app.component.*      layout: topbar, left menu, content, ad slot, bottom bar
         ├── layout/              topbar, sidebar, footer
-        ├── pages/               home (with the product showcase and the flow diagram), privacy, remote-unavailable
+        ├── pages/               home (with the product showcase and the flow diagram), privacy, not-found, remote-unavailable
         ├── ads/                 AdSense slot
+        ├── seo-pages.json       title, description and summary of every page (SEO)
         ├── seo.service.ts       description, canonical and link-preview tags per page
         └── warm-up.ts           GET /status at startup
 ```
