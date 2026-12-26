@@ -2,6 +2,8 @@
   "hosting": {
     "site": "nextnstream",
     "public": "dist/shell/browser",
+    "cleanUrls": true,
+    "trailingSlash": false,
     "ignore": [
       "**/.*"
     ],
@@ -28,7 +30,7 @@
     "rewrites": [
       {
         "source": "**",
-        "destination": "/index.html"
+        "destination": "/app.html"
       }
     ]
   }

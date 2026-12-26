@@ -6,9 +6,9 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
-    "test": "ng test --watch=false",
-    "deploy": "ng build && firebase deploy --only hosting"
+    "build": "ng build && node scripts/seo-pages.mjs",
+    "test": "ng test --watch=false && node --test scripts/seo-pages.test.mjs",
+    "deploy": "npm run build && firebase deploy --only hosting"
   },
   "dependencies": {
     "@angular/common": "~22.3.0",

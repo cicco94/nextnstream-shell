@@ -13,10 +13,8 @@ export interface MicroFrontend {
   /** Menu entry */
   label: string;
   icon: string;
-  /** Browser tab title */
+  /** Browser tab title, used until the page is listed in seo-pages.json */
   title: string;
-  /** Meta description for Google and link previews */
-  description?: string;
   /** Where the remote lives: https://…/remoteEntry.json */
   remoteEntry: string;
   /** Key in `exposes` of the remote, e.g. './routes' */

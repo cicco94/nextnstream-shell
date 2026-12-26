@@ -1,0 +1,61 @@
+[
+  {
+    "path": "/",
+    "title": "NextNStream · Angular micro-frontends, Spring Boot & Google Cloud",
+    "description": "NextNStream: Angular micro-frontends made with Generative AI, powered by real-time data from Java Spring Boot services on Google Cloud Run.",
+    "lastmod": "2026-12-26"
+  },
+  {
+    "path": "/score-manager",
+    "title": "Score Manager · NextNStream",
+    "description": "Score Manager: real-time game leaderboards. An Angular micro-frontend calling a Java 27 / Spring Boot 4.2 REST API on Google Cloud Run.",
+    "lastmod": "2026-12-26",
+    "heading": "Score Manager",
+    "summary": [
+      "Real-time leaderboards for games: players submit their scores and every game gets its live top 10, plus your personal best when you are not in it.",
+      "The page is an Angular micro-frontend; the data comes from a Java Spring Boot REST API on Google Cloud Run. An AI agent answers questions about the leaderboards in plain language."
+    ]
+  },
+  {
+    "path": "/observability",
+    "title": "Observability · NextNStream",
+    "description": "Observability of NextNStream: live Grafana dashboards with the application metrics (traffic, latency, errors, database) of every product.",
+    "lastmod": "2026-12-26",
+    "heading": "Observability",
+    "summary": [
+      "Every NextNStream service sends its own metrics to Grafana Cloud. This page collects the live dashboards, so you can see how each service is doing right now.",
+      "Metrics include requests, errors and latency per endpoint, the database connection pool, and JVM memory, CPU and garbage collection."
+    ]
+  },
+  {
+    "path": "/cv",
+    "title": "CV · Andrea Ciccotta · NextNStream",
+    "description": "CV of Andrea Ciccotta: Software Engineer / Full Stack Developer — Java, Spring Boot, Kafka, Angular, React and Google Cloud.",
+    "lastmod": "2026-12-26",
+    "heading": "CV of Andrea Ciccotta",
+    "summary": [
+      "Software architect and full-stack developer, specialized in the Java Spring ecosystem, with experience in international teams.",
+      "Background in backend development, data processing, distributed systems and enterprise applications, with Java Spring, Kafka, Docker, Kubernetes and Google Cloud."
+    ]
+  },
+  {
+    "path": "/contacts",
+    "title": "Contacts · NextNStream",
+    "description": "Contact the author of NextNStream: email, mobile, LinkedIn and GitHub.",
+    "lastmod": "2026-12-26",
+    "heading": "Contacts",
+    "summary": [
+      "Get in touch with Andrea Ciccotta, the author of NextNStream, by email, phone, LinkedIn or GitHub."
+    ]
+  },
+  {
+    "path": "/privacy",
+    "title": "Privacy · NextNStream",
+    "description": "Privacy policy of NextNStream: advertising cookies (Google AdSense), data you send, hosting and payments.",
+    "lastmod": "2026-12-04",
+    "heading": "Privacy policy",
+    "summary": [
+      "How NextNStream handles advertising cookies (Google AdSense), the data you send, hosting logs and payments."
+    ]
+  }
+]
